@@ -222,12 +222,12 @@
       let activeTab = "all";
 
       function esc(s) {
-        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
       }
 
       function matchQuery(obj, q) {
         if (!q) return true;
-        return JSON.stringify(obj).toLowerCase().includes(q.toLowerCase());
+        return Object.values(obj).flat(Infinity).join(" ").toLowerCase().includes(q.toLowerCase());
       }
 
       function render() {
